@@ -1,0 +1,21 @@
+# Core (required)
+pyyaml>=6.0
+requests>=2.31
+beautifulsoup4>=4.12
+yfinance>=0.2.40
+python-dotenv>=1.0
+python-dateutil>=2.9
+lxml>=4.9                        # required by yfinance for earnings-date scraping (silent fail without)
+
+# Synthesis — Claude API for the --analyze flag in collect.py
+anthropic>=0.40
+
+# Optional — Whisper local transcription fallback.
+# Heavy install (~1GB for `base` model). Skip if you'll always have a paid
+# transcript provider.
+#
+# Also requires ffmpeg on PATH:
+#   macOS:    brew install ffmpeg
+#   Linux:    apt-get install ffmpeg
+#
+# openai-whisper>=20231117

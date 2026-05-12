@@ -1,0 +1,129 @@
+# portfolio.example.yaml — schema reference + starter template
+#
+# Copy this file to `portfolio.yaml` (which is gitignored) and edit with
+# your actual positions. The example positions below are NOT
+# recommendations — they exist to demonstrate the schema and show how
+# rule blocks work.
+#
+# Read by:
+#   - daily-collector: portfolio-aware morning brief
+#   - holdings-watch:  SEC + price alerts
+#   - daily-decisions: rules engine
+#   - event-impact-skill: position-aware scenario weighting
+
+meta:
+  owner: ""
+  base_currency: USD
+  last_updated: 2026-01-01
+  contains_examples: true
+
+# ─────────────────────────────────────────────────────────────────────
+# positions — currently held
+# ─────────────────────────────────────────────────────────────────────
+
+positions:
+
+  # Example 1 — a stock you hold with multiple rule types
+  - ticker: EXAMPLE_AI
+    shares: 100
+    cost_basis: 150.00
+    entry_date: 2025-06-15
+    thesis_tag: ai_compute_silicon
+    notes: "Example position — replace with your actual holdings"
+    _status: example          # remove this line when you fill in real positions
+    rules:
+      - { type: catalyst_proximity, days: 7,
+          notes: "Earnings — review setup before print" }
+      - { type: add_if_below, price: 130.00,
+          notes: "Add half-position on -13% from cost" }
+      - { type: trim_if_above_pct, pct_from_cost: 100,
+          notes: "Trim 25% on a double" }
+      - { type: exit_if_below, price: 110.00,
+          notes: "Stop on thesis break" }
+      - { type: unusual_8k, severity: high,
+          notes: "Material event flag — CEO change, layoffs, restatement" }
+
+  # Example 2 — an ETF (note kind: etf — skips earnings + 8-K rules)
+  - ticker: EXAMPLE_ETF
+    shares: 50
+    cost_basis: 400.00
+    entry_date: 2025-03-01
+    thesis_tag: macro_etfs
+    kind: etf
+    notes: "Example ETF — replace with your actual ETF holdings"
+    _status: example
+    rules:
+      - { type: enter_if_drop_pct, drop_pct: -7,
+          notes: "Add on broad market drawdown" }
+
+
+# ─────────────────────────────────────────────────────────────────────
+# watching — not held, but on the daily decision sweep
+# ─────────────────────────────────────────────────────────────────────
+#
+# Compact one-line form by default. To add rules, expand to multi-line:
+#
+#   - ticker: EXAMPLE_TICKER
+#     thesis_tag: some_group
+#     kind: stock
+#     rules:
+#       - { type: enter_if_below, price: 50.00, notes: "First entry level" }
+
+watching:
+
+  - { ticker: EXAMPLE_WATCH_1, thesis_tag: ai_compute_silicon, kind: stock }
+  - { ticker: EXAMPLE_WATCH_2, thesis_tag: ai_capex_equipment, kind: stock }
+  - { ticker: EXAMPLE_WATCH_3, thesis_tag: power_nuclear,     kind: stock }
+
+
+closed_positions:
+  # Move exited positions here with exit_date + exit_price.
+
+
+journal:
+  # Trade journal — newest at top.
+  # action: buy | sell | trim | add | open | close
+
+  - date: 2025-06-15
+    ticker: EXAMPLE_AI
+    action: open
+    shares: 100
+    price: 150.00
+    rationale: "Example entry — replace with your actual trade journal"
+    _status: example
+
+
+# ─────────────────────────────────────────────────────────────────────
+# Schema reference
+# ─────────────────────────────────────────────────────────────────────
+#
+# meta:
+#   owner / base_currency / last_updated (YYYY-MM-DD)
+#   contains_examples: bool — set to false once you've replaced placeholders
+#
+# positions[] / watching[] / closed_positions[]:
+#   ticker         (required)
+#   shares         (positions: required; watching: ignored)
+#   cost_basis     (positions: required; 0 if unknown)
+#   entry_date     (positions: required; YYYY-MM-DD)
+#   exit_date      (closed_positions: required)
+#   exit_price     (closed_positions: required)
+#   thesis_tag     (freeform; align with watchlist groups)
+#   kind           "stock" | "etf" — ETFs skip earnings/8-K logic
+#   notes          freeform
+#   _status        "example" — flag for tooling (tools skip these for alerts)
+#   rules          optional list of rule dicts; see daily-decisions/RULES.md
+#
+# rule types:
+#   enter_if_below          { price: <float> }
+#   enter_if_drop_pct       { drop_pct: <neg float>, on_no_news: <bool> }
+#   trim_if_above           { price: <float> }
+#   trim_if_above_pct       { pct_from_cost: <float> }
+#   exit_if_below           { price: <float> }
+#   add_if_below            { price: <float> }
+#   catalyst_proximity      { days: <int> }
+#   unusual_8k              { severity: low|med|high }
+#   manual_review_if        { condition: <freeform string> }
+#
+# See daily-decisions/RULES.md for full rule catalog with examples.
+# See daily-decisions/STARTER_RULES.md for paste-ready rule patterns.

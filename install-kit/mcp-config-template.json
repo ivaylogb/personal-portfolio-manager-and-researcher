@@ -1,0 +1,125 @@
+{
+  "_comment_top": [
+    "MCP server config — personal-portfolio-manager-and-researcher Tier 0",
+    "",
+    "ACTIVE blocks (no _disabled flag): free tier providers + Anthropic native.",
+    "DISABLED blocks (_disabled: true): paid providers stubbed for easy enable.",
+    "",
+    "To enable a paid provider:",
+    "  1. Set the env var(s) listed in its _requires array",
+    "  2. Remove the _disabled and _requires entries from its block",
+    "  3. Update config/data-sources.yaml to route to it",
+    "",
+    "Claude Code will silently skip blocks with _disabled: true."
+  ],
+
+  "mcpServers": {
+
+    "_comment_free": "═══ FREE / NO-KEY ═══",
+
+    "mt-newswires": {
+      "type": "url",
+      "url": "https://vast-mcp.blueskyapi.com/mtnewswires",
+      "description": "Free-tier news. Same connector listed in financial-services repo."
+    },
+
+    "_comment_paid": "═══ PAID — STUB BLOCKS, UNCOMMENT WHEN KEYS LAND ═══",
+
+    "aiera": {
+      "_disabled": true,
+      "_requires": ["AIERA_API_KEY"],
+      "_priority": "TIER_S — biggest single unlock, replaces transcript scraping",
+      "type": "url",
+      "url": "https://mcp-pub.aiera.com",
+      "headers": {
+        "Authorization": "Bearer ${AIERA_API_KEY}"
+      },
+      "description": "Earnings transcripts (real-time + archive) with structured Q&A tagging"
+    },
+
+    "daloopa": {
+      "_disabled": true,
+      "_requires": ["DALOOPA_API_KEY"],
+      "_priority": "TIER_S — granular historical fundamentals at segment/KPI level",
+      "type": "url",
+      "url": "https://mcp.daloopa.com/server/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DALOOPA_API_KEY}"
+      },
+      "description": "Normalized historical fundamentals — segment, KPI, 16+ quarters"
+    },
+
+    "factset": {
+      "_disabled": true,
+      "_requires": ["FACTSET_API_KEY", "FACTSET_USERNAME"],
+      "_priority": "TIER_A — estimates, comps, ownership, supply chain",
+      "type": "url",
+      "url": "https://mcp.factset.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FACTSET_API_KEY}",
+        "X-FactSet-User": "${FACTSET_USERNAME}"
+      },
+      "description": "Estimates, comparables, ownership data"
+    },
+
+    "sp-global": {
+      "_disabled": true,
+      "_requires": ["SP_CAPITAL_IQ_API_KEY"],
+      "_priority": "TIER_A — tear sheets, earnings previews, M&A",
+      "type": "url",
+      "url": "https://kfinance.kensho.com/integrations/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SP_CAPITAL_IQ_API_KEY}"
+      },
+      "description": "S&P Capital IQ via Kensho — tear sheets, previews"
+    },
+
+    "morningstar": {
+      "_disabled": true,
+      "_requires": ["MORNINGSTAR_API_KEY"],
+      "_priority": "TIER_B",
+      "type": "url",
+      "url": "https://mcp.morningstar.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MORNINGSTAR_API_KEY}"
+      },
+      "description": "Fund/ETF data, equity research"
+    },
+
+    "moodys": {
+      "_disabled": true,
+      "_requires": ["MOODYS_API_KEY"],
+      "_priority": "TIER_B — credit + fixed income, less relevant for equity short-term",
+      "type": "url",
+      "url": "https://api.moodys.com/genai-ready-data/m1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MOODYS_API_KEY}"
+      },
+      "description": "Credit ratings, fixed income"
+    },
+
+    "lseg": {
+      "_disabled": true,
+      "_requires": ["LSEG_API_KEY"],
+      "_priority": "TIER_B — bond/swap/FX/options-vol, macro-rates",
+      "type": "url",
+      "url": "https://api.analytics.lseg.com/lfa/mcp",
+      "headers": {
+        "Authorization": "Bearer ${LSEG_API_KEY}"
+      },
+      "description": "Bond RV, swap curves, FX carry, options vol"
+    },
+
+    "pitchbook": {
+      "_disabled": true,
+      "_requires": ["PITCHBOOK_API_KEY"],
+      "_priority": "TIER_C — private market data, less relevant for public equity short-term",
+      "type": "url",
+      "url": "https://premium.mcp.pitchbook.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PITCHBOOK_API_KEY}"
+      },
+      "description": "Private market data, VC/PE deals"
+    }
+  }
+}

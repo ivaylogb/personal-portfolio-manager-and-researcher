@@ -1,0 +1,62 @@
+# ─────────────────────────────────────────────────────────────────────
+# Personal data — NEVER COMMIT
+# ─────────────────────────────────────────────────────────────────────
+
+# Your actual portfolio (use portfolio.example.yaml as the schema reference)
+portfolio.yaml
+
+# Your customized watchlist (use watchlist.example.yaml as the starter)
+watchlist.yaml
+
+# Secrets
+config/.env
+*.env
+!.env.example
+!config/.env.example
+
+# ─────────────────────────────────────────────────────────────────────
+# Generated output — local-only
+# ─────────────────────────────────────────────────────────────────────
+
+# Daily brief outputs, alerts, decision views, theme analyses, logs
+briefs/
+!examples/
+
+# Holdings-watch state + caches
+holdings-watch/state.json
+holdings-watch/.cache/
+
+# Event-impact-skill examples populated locally
+event-impact-skill/examples/*.md
+!event-impact-skill/examples/README.md
+
+# ─────────────────────────────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────────────────────────────
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+
+# ─────────────────────────────────────────────────────────────────────
+# Editor / OS
+# ─────────────────────────────────────────────────────────────────────
+
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local logs
+*.log

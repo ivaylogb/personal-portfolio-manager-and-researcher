@@ -1,0 +1,23 @@
+# personal-portfolio-manager-and-researcher — Python dependencies
+#
+# Tested with Python 3.10+.
+# Install: pip install -r requirements.txt
+
+# Core
+pyyaml>=6.0
+requests>=2.31
+beautifulsoup4>=4.12
+yfinance>=0.2.40
+python-dotenv>=1.0
+python-dateutil>=2.9
+lxml>=4.9                        # required by yfinance for earnings-date scraping
+pandas>=2.0
+
+# Synthesis — only required if you use the --analyze flag in collect.py
+# (Claude-based morning brief analysis)
+anthropic>=0.40
+
+# Optional — Whisper local transcription fallback (heavy, ~1GB+ deps)
+# Uncomment only if you need to transcribe IR audio locally.
+# Also requires ffmpeg on PATH.
+# openai-whisper>=20231117

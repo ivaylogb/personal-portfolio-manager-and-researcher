@@ -1,0 +1,88 @@
+# Data source routing
+#
+# This is the single edit point when provider credentials change.
+# Code reads this file to decide which adapter handles each data type.
+#
+# Each entry has:
+#   primary:   first attempt
+#   fallback:  ordered list, tried if primary fails or returns empty
+#   notes:     human-readable rationale
+#
+# Available providers per data type are defined in adapters/*.py.
+# To add a new provider: implement the Protocol in base.py, register it,
+# add it here.
+
+fundamentals:
+  primary: yfinance
+  fallback: [edgar]
+  notes: |
+    Tier 0: yfinance for ratios + EPS + revenue history; EDGAR for raw filings.
+    Upgrade path: fmp (Tier 1) → daloopa (Tier 4, in repo MCP).
+
+transcripts:
+  primary: motley_fool
+  fallback: [seeking_alpha_free]
+  notes: |
+    URL discovery happens in collect.py via Anthropic web_search; adapters
+    here just scrape the discovered URL. Requires ANTHROPIC_API_KEY.
+
+    whisper_local is registered but NOT in the default fallback chain — it
+    requires audio_path which the orchestrator doesn't auto-fetch. Use it
+    manually when you have an IR replay file:
+        from adapters.transcripts import WhisperLocalTranscriptAdapter
+        WhisperLocalTranscriptAdapter().fetch("NVDA","Q1-2026", audio_path="...")
+
+    Upgrade path: aiera (real-time + structured, in repo MCP) → set primary.
+
+calendar:
+  primary: yfinance
+  fallback: []
+  notes: |
+    Tier 0: yfinance has earnings dates with BMO/AMC tagging.
+    Upgrade path: fmp.
+    Note: the registry category key is 'calendar' (not 'earnings_calendar') —
+    keep these in sync with adapters/base.py REGISTRY.
+
+news:
+  primary: web_search
+  fallback: [mt_newswires_free]
+  notes: |
+    Tier 0: Anthropic web_search via the Claude API. MT Newswires has a free
+    tier that's the same connector listed in the repo's MCP set.
+    Upgrade path: polygon (better structured news API), bloomberg.
+
+prices:
+  primary: yfinance
+  fallback: []
+  notes: |
+    Tier 0: yfinance daily OHLCV. End-of-day data only — no intraday.
+    Upgrade path: polygon (Tier 2 — adds intraday + options).
+
+options:
+  primary: null   # not available at Tier 0
+  fallback: []
+  notes: |
+    No free option for options chains. yfinance options endpoint is unreliable.
+    Upgrade path: polygon Developer ($79/mo) is the cheapest viable route.
+    Until then, event-impact skill operates on equity prices only.
+
+estimates:
+  primary: yfinance
+  fallback: []
+  notes: |
+    Tier 0: yfinance has rough analyst estimates (recent EPS estimates +
+    surprise data). Coverage is uneven; use with skepticism.
+    Upgrade path: visible_alpha (segment-level estimates) — no MCP, has API.
+
+filings:
+  primary: edgar
+  fallback: []
+  notes: |
+    SEC EDGAR is the canonical source. No upgrade needed — this is free
+    forever and authoritative. Adapter handles 10-K, 10-Q, 8-K, S-1, 13F.
+
+# When you flip a paid provider on:
+#   1. Make sure its MCP entry in install-kit/mcp-config-template.json is
+#      uncommented and the relevant env var is set in config/.env
+#   2. Move it to `primary` here, push the old primary down to fallback
+#   3. No code changes needed — the adapter layer dispatches off this file

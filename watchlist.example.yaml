@@ -1,0 +1,69 @@
+# watchlist.example.yaml — starter watchlist template
+#
+# Copy this file to `watchlist.yaml` (which is gitignored if you want to
+# keep your customizations private) and edit with the tickers and
+# groupings you actually care about.
+#
+# The example below is a minimal starter showing three thematic groups.
+# Replace with your own thesis structure. There's no requirement to
+# follow this exact taxonomy — the framework treats thesis_tag as
+# freeform.
+#
+# Drives:
+#   - daily-collector calendar fetch (earnings, prices)
+#   - thesis-explorer peer inference
+#   - daily-decisions universe sweep
+
+meta:
+  base_currency: USD
+  refresh_frequency: daily
+  primary_thesis: |
+    Example thematic exposure. Replace with your own one-paragraph thesis
+    statement so future-you remembers why you're tracking these names.
+
+  excluded:
+    # Optional: tickers you specifically don't want surfaced (employer
+    # restrictions, ethical exclusions, etc.)
+    # - { ticker: EXAMPLE_EMPLOYER, reason: "Personal restriction — not for active trading" }
+
+groups:
+
+  # Each group has a `rationale` (free text) and a list of `tickers`.
+  # `weight` is a freeform tag — convention is high | med | low | ref.
+  # `weight: ref` is reserved for ETFs / benchmarks that should be SKIPPED
+  # from per-ticker catalyst sweeps but kept for sector context.
+
+  ai_compute:
+    rationale: "Example: GPU + custom silicon + memory exposure"
+    tickers:
+      - { ticker: NVDA, weight: high, notes: "Primary AI compute beta" }
+      - { ticker: AVGO, weight: high, notes: "Custom silicon ASIC + AI networking" }
+      - { ticker: AMD,  weight: med,  notes: "Layer 1 challenger" }
+
+  ai_capex_equipment:
+    rationale: "Example: foundry + WFE + advanced packaging"
+    tickers:
+      - { ticker: TSM,  weight: high, notes: "Foundry concentration" }
+      - { ticker: ASML, weight: high, notes: "EUV monopoly" }
+      - { ticker: AMAT, weight: med,  notes: "WFE + HBM packaging" }
+
+  power_nuclear:
+    rationale: "Example: AI load growth → power scarcity"
+    tickers:
+      - { ticker: CEG,  weight: high, notes: "Pure-play nuclear; hyperscaler PPAs" }
+      - { ticker: VST,  weight: med,  notes: "Comanche Peak + PPA pipeline" }
+
+  macro_etfs:
+    rationale: "Hedges + sector reads (skipped from catalyst sweep)"
+    tickers:
+      - { ticker: SPY,  weight: ref, notes: "Beta benchmark" }
+      - { ticker: QQQ,  weight: ref, notes: "Tech beta benchmark" }
+      - { ticker: SMH,  weight: ref, notes: "Semis sector proxy" }
+
+# Add as many groups as you want. Common patterns include:
+#   - sector or theme groupings
+#   - "core / satellite / speculative" tiers
+#   - "long / short candidates" if you trade both sides
+#
+# See examples/ in this repo for analyses that show how groupings feed
+# the thesis-explorer methodology.
